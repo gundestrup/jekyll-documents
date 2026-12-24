@@ -108,10 +108,7 @@ semgrep scan --config .semgrep.yml --error .  # 0 security findings
 npm run audit         # CI's allowlist-aware JavaScript dependency audit
 ```
 
-The allowlist-aware JavaScript audit currently permits the unpatched,
-dev-only `braces` advisory GHSA-vfj7-8cjw-p6xm; `npm audit` reports it
-until a patched release is available. Review `.audit-allow.json` for
-the rationale and expiry.
+The JavaScript audit allowlist (`.audit-allow.json`) is currently empty.
 
 Quick check during development:
 
