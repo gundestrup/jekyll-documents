@@ -122,9 +122,9 @@ module Jekyll
       # @return [Jekyll::Collection] the collection
       def ensure_collection(site, label)
         unless site.collections[label]
-          site.collections[label] = ::Jekyll::Collection.new(site, label)
           site.config["collections"] ||= {}
           site.config["collections"][label] = { "output" => true }
+          site.collections[label] = ::Jekyll::Collection.new(site, label)
         end
         site.collections[label]
       end

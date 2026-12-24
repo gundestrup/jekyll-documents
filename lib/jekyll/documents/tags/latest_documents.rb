@@ -11,8 +11,10 @@ module Jekyll
       public_class_method :new
 
       include TagHelpers
+      include Jekyll::Filters::URLFilters
 
       def render(context)
+        @context = context
         site = context.registers[:site]
         cfg  = Configuration.read(site)
         count = resolve_count(cfg)
@@ -43,7 +45,7 @@ module Jekyll
       def list_item(doc)
         data = doc.data
         title = escape_html(data["title"])
-        url   = escape_html(doc.url)
+        url   = escape_html(relative_url(doc.url))
         date  = (data["date"] || Time.at(0)).strftime("%Y-%m-%d")
         %(<li><a href="#{url}">#{title}</a> <small>(#{date})</small></li>\n)
       end

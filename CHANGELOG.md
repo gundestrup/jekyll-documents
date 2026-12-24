@@ -2,8 +2,20 @@
 
 ## [Unreleased]
 
+## [0.7.10] - 2026-12-24
+
 ### Fixed
 
+- Document pages are now written without any `collections` config. The
+  generator created the `documents` collection before setting
+  `output: true`, so Jekyll never wrote the pages unless the site
+  configured the collection itself. Sites that relied on this can keep
+  the pages off with `output: false` for `documents` under `collections`.
+- `{% latest_documents %}` links now include the site `baseurl`, matching
+  `doc_link` and `doc_category`. Remove any manual `baseurl` workaround
+  around the tag.
+- Icons, CSS and JavaScript provided by the site now take precedence over
+  the packaged files at the same path instead of being overwritten.
 - Client-side search now finds words that start or end with non-ASCII letters,
   such as "økonomi", "skilø", "übersicht" and "école". Lunr's ASCII-only
   trimmer stripped those letters from the index; it is replaced with a
@@ -13,10 +25,22 @@
 
 ### Changed
 
-- npm dev-deps: `markdownlint-cli2` 0.24.0 → 0.24.2, `@playwright/test`
-  1.64.1 → 1.65.1.
-- Dev-tooling bump: `rubocop` 1.92.2 → 1.92.3 (plus transitive `parser` 3.3.14.0, `prism` 2.1.0, `rubocop-ast` 1.53.0, `regexp_parser` 2.13.4).
-- Development Ruby pin bumped to 3.4.13 (CVE-2026-132825); `ruby/setup-ruby` bumped to v1.343.0.
+- Development Ruby pin bumped to 3.4.13 (CVE-2026-132825).
+- Dev-tooling bumps: `rubocop` 1.92.2 → 1.93.0, `yard` 0.9.45 → 0.9.46,
+  `markdownlint-cli2` 0.24.0 → 0.24.2, `@playwright/test`
+  1.65.0 → 1.65.2; transitive bumps addressable 2.10.0,
+  connection_pool 3.0.3, kramdown 2.6.1, parser 3.3.14.0, prism 2.1.0,
+  public_suffix 7.1.0, regexp_parser 2.13.4, rubocop-ast 1.54.0,
+  rubyzip 3.9.0, sass-embedded 1.108.2; `BUNDLED WITH` 4.0.24 → 4.1.2.
+- CI: `ruby/setup-ruby` v1.338.0 → v1.345.0,
+  `SonarSource/sonarqube-scan-action` v8.4.0 → v8.5.1,
+  `softprops/action-gh-release` v3.0.4, `rubygems/release-gem` v1.5.0.
+- Dependabot now covers npm dependencies.
+
+### Removed
+
+- The `braces` entry in `.audit-allow.json`: GHSA-vfj7-8cjw-p6xm was
+  withdrawn, so the npm audit allowlist is now empty.
 
 ## [0.7.9] - 2026-11-10
 
