@@ -16,6 +16,12 @@
   around the tag.
 - Icons, CSS and JavaScript provided by the site now take precedence over
   the packaged files at the same path instead of being overwritten.
+- Client-side search now finds words that start or end with non-ASCII letters,
+  such as "økonomi", "skilø", "übersicht" and "école". Lunr's ASCII-only
+  trimmer stripped those letters from the index; it is replaced with a
+  Unicode-aware one.
+- Browser tests now serve the pinned Lunr URL from `node_modules` instead of
+  falling through to the CDN.
 
 ### Changed
 

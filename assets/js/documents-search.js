@@ -64,8 +64,18 @@
     };
   }
 
+  function unicodeTrimmer(token) {
+    return token.update(value =>
+      value.replace(/^[^\p{L}\p{M}\p{N}_]+|[^\p{L}\p{M}\p{N}_]+$/gu, "")
+    );
+  }
+
   function buildIndex() {
+    // Lunr's default trimmer uses ASCII \W and strips letters such as æøå, ü and é.
+    lunr.Pipeline.registerFunction(unicodeTrimmer, "documentsUnicodeTrimmer");
     idx = lunr(function () {
+      this.pipeline.before(lunr.trimmer, unicodeTrimmer);
+      this.pipeline.remove(lunr.trimmer);
       this.ref("url");
       this.field("title", { boost: 10 });
       this.field("category", { boost: 5 });
