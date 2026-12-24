@@ -1,10 +1,13 @@
 const { test, expect } = require("@playwright/test");
 const path = require("path");
 
-const lunrScript = path.resolve("node_modules/lunr/lunr.min.js");
+const lunrScript = path.resolve("node_modules/lunr/lunr.js");
 
 test.beforeEach(async ({ page }) => {
-  await page.route("https://unpkg.com/lunr/lunr.js", route => route.fulfill({ path: lunrScript }));
+  await page.route("https://unpkg.com/lunr@2.3.9/lunr.js", route => route.fulfill({
+    path: lunrScript,
+    headers: { "access-control-allow-origin": "*" }
+  }));
 });
 
 test("searches the generated index and renders a baseurl-safe result", async ({ page }) => {
@@ -50,3 +53,50 @@ test("does not report browser console or network errors", async ({ page }) => {
   expect(consoleErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
 });
+
+async function searchTitle(page, title, query) {
+  await page.route("**/manual/documents.json", route => route.fulfill({
+    json: [
+      { title, category: "general", slug: "target", url: "/documents/general/target/" },
+      { title: "Unrelated", category: "general", slug: "other", url: "/documents/general/other/" }
+    ]
+  }));
+  const indexLoaded = page.waitForResponse("**/manual/documents.json");
+  await page.goto("/manual/");
+  await indexLoaded;
+  await page.locator("#doc-search-input").fill(query);
+}
+
+const nonAsciiWords = [
+  { language: "Danish", position: "leading", word: "Økonomi" },
+  { language: "Danish", position: "leading", word: "Årsmøde" },
+  { language: "Danish", position: "leading", word: "Ændringer" },
+  { language: "Danish", position: "trailing", word: "Skilø" },
+  { language: "Danish", position: "trailing", word: "Rå" },
+  { language: "Danish", position: "inner", word: "Vedtægter" },
+  { language: "German", position: "leading", word: "Übersicht" },
+  { language: "German", position: "trailing", word: "Menü" },
+  { language: "German", position: "trailing", word: "Spaß" },
+  { language: "French", position: "leading", word: "École" },
+  { language: "French", position: "trailing", word: "Résumé" }
+];
+
+for (const { language, position, word } of nonAsciiWords) {
+  test(`finds the ${language} word ${word} with ${position} non-ASCII letters`, async ({ page }) => {
+    await searchTitle(page, `Plan (${word}), 2026`, word.toLowerCase());
+
+    await expect(page.locator("#doc-search-results a")).toHaveText([`Plan (${word}), 2026`]);
+  });
+}
+
+for (const { title, query } of [
+  { title: "Final (budget), 2026", query: "budget" },
+  { title: "Notes: \"Meeting!\"", query: "meeting" },
+  { title: "Internal _draft_ plan", query: "_draft_" }
+]) {
+  test(`keeps English punctuation trimming for ${title}`, async ({ page }) => {
+    await searchTitle(page, title, query);
+
+    await expect(page.locator("#doc-search-results a")).toHaveText([title]);
+  });
+}

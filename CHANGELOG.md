@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Client-side search now finds words that start or end with non-ASCII letters,
+  such as "økonomi", "skilø", "übersicht" and "école". Lunr's ASCII-only
+  trimmer stripped those letters from the index; it is replaced with a
+  Unicode-aware one.
+- Browser tests now serve the pinned Lunr URL from `node_modules` instead of
+  falling through to the CDN.
+
 ### Changed
 
 - npm dev-deps: `markdownlint-cli2` 0.24.0 → 0.24.2, `@playwright/test`
