@@ -34,7 +34,9 @@ module Jekyll
         return unless File.file?(path)
 
         relative_path = path.delete_prefix("#{package_root}/")
-        return if site.static_files.any? { |file| file.relative_path == relative_path }
+        return if site.static_files.any? do |file|
+          file.relative_path.delete_prefix("/") == relative_path
+        end
 
         site.static_files << ::Jekyll::StaticFile.new(
           site,

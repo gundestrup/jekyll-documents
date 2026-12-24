@@ -41,6 +41,14 @@ RSpec.describe Jekyll::Documents::LatestDocumentsTag do
       expect(result).to include("Board Meeting")
     end
 
+    it "prefixes document links with the site baseurl" do
+      site = site_with_documents("baseurl" => "/manual")
+      generate_documents(site)
+
+      result = render_tag("", site)
+      expect(result).to include('href="/manual/documents/referat/board-meeting/"')
+    end
+
     it "includes date in small tag" do
       result = render_tag("", @site)
       expect(result).to include("<small>(2026-03-01)</small>")

@@ -34,6 +34,26 @@ RSpec.describe "Full build pipeline", type: :system do
     expect(categories).to eq(%w[referat regnskab])
   end
 
+  it "writes document pages without an explicit collections config" do
+    destination = File.join(temp_dir, "_site")
+    site = site_with_documents("destination" => destination)
+    site.process
+
+    page = File.join(destination, "documents", "referat", "board-meeting", "index.html")
+    expect(File).to exist(page)
+  end
+
+  it "publishes a site-provided icon instead of the packaged one" do
+    icon = File.join("assets", "icons", "color", "pdf-document-svgrepo-com.svg")
+    FileUtils.mkdir_p(File.dirname(File.join(temp_dir, icon)))
+    File.write(File.join(temp_dir, icon), "<svg>custom</svg>")
+
+    destination = File.join(temp_dir, "_site")
+    site_with_documents("destination" => destination).process
+
+    expect(File.read(File.join(destination, icon))).to eq("<svg>custom</svg>")
+  end
+
   it "renders latest_documents tag with generated documents" do
     site = site_with_documents
     Jekyll::Documents::Generator.new.generate(site)
