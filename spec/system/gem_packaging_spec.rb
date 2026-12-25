@@ -80,7 +80,7 @@ RSpec.describe "Gem packaging", type: :system do
     runtime_dependencies = specification.runtime_dependencies.to_h do |dependency|
       [dependency.name, dependency.requirement]
     end
-    expect(runtime_dependencies.keys).to eq(["jekyll"])
+    expect(runtime_dependencies.keys).to contain_exactly("jekyll", "jekyll-i18n-flow")
     expect(runtime_dependencies["jekyll"].satisfied_by?(Gem::Version.new("4.4.1"))).to be true
     expect(specification.development_dependencies).to be_empty
   end

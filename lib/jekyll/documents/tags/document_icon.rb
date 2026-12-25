@@ -21,7 +21,7 @@ module Jekyll
         icon_url = document_value(document, "icon_url") || fallback_icon(document, context)
         url = relative_url(icon_url)
         file_type = document_value(document, "file_type").to_s
-        alt = @options["alt"] || "#{file_type.upcase} file"
+        alt = @options["alt"] || Texts.text("file_icon", context, type: file_type.upcase)
         css_class = @options["class"] || "document-file-icon"
 
         style = "width:1em;height:1em;vertical-align:middle;"

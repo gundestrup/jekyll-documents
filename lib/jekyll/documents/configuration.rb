@@ -27,6 +27,9 @@ module Jekyll
         # Icon configuration
         "icon_set" => "color",
 
+        # Own visitor texts: one set, or one per language
+        "labels" => nil,
+
         # Validation
         "strict_filename" => true,
         "strict_extensions" => true,

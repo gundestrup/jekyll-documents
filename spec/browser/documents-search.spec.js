@@ -37,6 +37,24 @@ test("renders no-results feedback for an unmatched query", async ({ page }) => {
   await expect(page.locator("#doc-search-results")).toContainText("No results.");
 });
 
+test("shows its texts in the page's language", async ({ page }) => {
+  await page.goto("/manual/dansk.html");
+  const input = page.getByRole("searchbox", { name: "Søg i dokumenter", exact: true });
+  const results = page.locator("#doc-search-results");
+
+  await input.fill("does-not-exist");
+  await expect(results).toHaveText("Ingen resultater.");
+  await input.fill("Annual");
+  await expect(results.locator("img")).toHaveAttribute("alt", "PDF-fil");
+});
+
+test("explains a failed index in the page's language", async ({ page }) => {
+  await page.route("**/manual/documents.json", route => route.fulfill({ status: 500 }));
+  await page.goto("/manual/dansk.html");
+
+  await expect(page.locator("#doc-search-results")).toHaveText("Dokumentsøgningen virker ikke lige nu.");
+});
+
 test("does not report browser console or network errors", async ({ page }) => {
   const consoleErrors = [];
   const failedRequests = [];

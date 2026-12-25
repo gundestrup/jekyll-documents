@@ -1,0 +1,17 @@
+# Texts shown to visitors, in English. Every other language has the same keys.
+# A site changes them with `documents.labels`, see "Language" in README.md.
+
+# Document page
+date: "Date"
+category: "Category"
+download: "Download"
+
+# Alternative texts for icons. %{type} is the file type, such as PDF.
+file_icon: "%{type} file"
+folder_icon: "Folder"
+
+# Search
+search: "Search documents…"
+no_results: "No results."
+search_error: "Document search is currently unavailable."
+untitled: "Untitled"

@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-25
+
+### Added
+
+- **The texts of document pages, the category list, document search and icons in
+  Danish and English.** They follow the page's `lang`, then the site's.
+  `documents.labels` changes single texts or adds a language.
+- Liquid filter `documents_text` for your own templates.
+
+### Changed
+
+- New runtime dependency: `jekyll-i18n-flow`.
+
+### Upgrading
+
+- The templates in a site's `_layouts` and `_includes` are copies that the plugin
+  never updates. To get the translated ones, delete `_layouts/document.html`,
+  `_includes/category_list.html` and `_includes/documents_search.html` if you
+  haven't changed them; the next build copies them again.
+
 ## [0.8.0] - 2026-12-24
 
 ### Fixed
