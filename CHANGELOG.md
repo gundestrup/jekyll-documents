@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-25
+
 ### Added
 
 - **The plugin's texts in Spanish, German and French.** Set `lang` to `es`, `de`
