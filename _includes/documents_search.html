@@ -2,12 +2,18 @@
 {% assign index_path = documents_config.json_index_path | default: '/documents.json' %}
 {% if documents_config.json_index != false %}
 <div class="documents-search">
-  <input id="doc-search-input" type="search" placeholder="Search documents…" aria-label="Search documents" />
+  <input id="doc-search-input" type="search" placeholder="{{ "search" | documents_text | escape }}" aria-label="{{ "search" | documents_text | remove: "…" | escape }}" />
   <div id="doc-search-results" class="documents-search-results"></div>
 </div>
 <script>
   window.__jekyllDocumentsIndexPath = {{ index_path | relative_url | jsonify }};
   window.__jekyllDocumentsBaseurl = {{ site.baseurl | jsonify }};
+  window.__jekyllDocumentsLabels = {
+    file_icon: {{ "file_icon" | documents_text | jsonify | replace: "<", "\u003c" }},
+    no_results: {{ "no_results" | documents_text | jsonify | replace: "<", "\u003c" }},
+    search_error: {{ "search_error" | documents_text | jsonify | replace: "<", "\u003c" }},
+    untitled: {{ "untitled" | documents_text | jsonify | replace: "<", "\u003c" }}
+  };
 </script>
 <script src="https://unpkg.com/lunr@2.3.9/lunr.js"
         integrity="sha384-Mrc0XsDxndfJgV5jLnEeThch4j9dNEXAE1vbWeyzmERxSvF8siQfuEczzgUelQQH"

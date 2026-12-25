@@ -1,0 +1,13 @@
+# Texts shown to visitors, in Danish. Keys and use: see en.yml.
+
+date: "Dato"
+category: "Kategori"
+download: "Hent"
+
+file_icon: "%{type}-fil"
+folder_icon: "Mappe"
+
+search: "Søg i dokumenter…"
+no_results: "Ingen resultater."
+search_error: "Dokumentsøgningen virker ikke lige nu."
+untitled: "Uden titel"

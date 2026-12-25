@@ -16,6 +16,7 @@ module Jekyll
 
       FILTERS = %w[
         documents_slugify
+        documents_text
         documents_title_from_filename
         file_type_icon
         file_type_icon_tag

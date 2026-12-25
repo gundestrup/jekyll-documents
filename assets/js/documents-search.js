@@ -8,6 +8,14 @@
   if (!input || !resultsEl) return;
 
   const indexUrl = window.__jekyllDocumentsIndexPath || "/documents.json";
+  // Texts in the page's language; English for a site's older copy of the include.
+  const labels = {
+    file_icon: "%{type} file",
+    no_results: "No results.",
+    search_error: "Document search is currently unavailable.",
+    untitled: "Untitled",
+    ...window.__jekyllDocumentsLabels
+  };
   let idx, docs = [];
 
   function escapeHtml(value) {
@@ -30,14 +38,15 @@
 
   function getIconTag(fileType, iconUrl) {
     if (!iconUrl) return "";
-    const altText = `${String(fileType || "file").toUpperCase()} file`;
+    const type = String(fileType || "file").toUpperCase();
+    const altText = labels.file_icon.replace("%{type}", () => type);
     const url = escapeHtml(withBaseurl(iconUrl));
     return `<img src="${url}" alt="${escapeHtml(altText)}" class="document-file-icon" style="width:1em;height:1em;vertical-align:middle;" />`;
   }
 
   function render(matches) {
     if (!matches || matches.length === 0) {
-      resultsEl.innerHTML = "<p>No results.</p>";
+      resultsEl.innerHTML = `<p>${escapeHtml(labels.no_results)}</p>`;
       return;
     }
 
@@ -45,7 +54,7 @@
       const document = docs.find(item => item.url === match.ref);
       if (!document) return "";
 
-      const title = escapeHtml(document.title || "Untitled");
+      const title = escapeHtml(document.title || labels.untitled);
       const category = escapeHtml(document.category || "uncategorized");
       const date = document.date ? `<small>${escapeHtml(document.date)}</small>` : "";
       const icon = getIconTag(document.file_type, document.icon_url);
@@ -119,7 +128,7 @@
       buildIndex();
     })
     .catch(error => {
-      resultsEl.innerHTML = "<p>Document search is currently unavailable.</p>";
+      resultsEl.innerHTML = `<p>${escapeHtml(labels.search_error)}</p>`;
       console.error("Documents search index failed:", error);
     });
 

@@ -217,6 +217,36 @@ is fatal and the build error lists every conflicting `source_path`.
 
 See [configuration.rb](lib/jekyll/documents/configuration.rb) for all options.
 
+## Language
+
+The texts follow the page's `lang`, then `lang` in `_config.yml`. English and
+Danish are included; other languages show English until you add them. Dates stay
+`YYYY-MM-DD` in every language.
+
+`labels` changes the texts. Give one set for the whole site, or one set per
+language. Texts you leave out keep the included translation:
+
+```yaml
+lang: da
+documents:
+  labels:
+    da:
+      date: Udgivet
+    de:
+      download: Herunterladen
+```
+
+The keys are in
+[`locales/en.yml`](lib/jekyll/documents/locales/en.yml). Use the filter
+`documents_text` for them in your own templates:
+`{{ "download" | documents_text | escape }}`.
+
+The plugin copies its templates into your site's `_layouts` and `_includes`
+once and never changes them afterwards. **A site from before 0.9.0 keeps its
+English copies**: delete the ones you haven't changed, `document.html`,
+`category_list.html` and `documents_search.html`, and the next build copies the
+translated ones.
+
 ## Icon sizing
 
 Icons default to `1em` (line-height) so they scale with surrounding text.

@@ -28,6 +28,8 @@ lib/jekyll/documents/
   layout_registrar.rb                      # Copies gem _layouts/_includes into site source via :site, :after_init hook
   file_type_icons.rb                       # Icon mappings + Liquid filters
   filters.rb                               # documents_slugify + documents_title_from_filename
+  texts.rb                                 # Visitor texts per language + documents_text filter
+  locales/{en,da}.yml                      # The texts; same keys in every language
   utils.rb                                 # TextStaticFile (writes JSON index, sitemap: false)
   options_parser.rb                        # Linear-time Liquid markup key:value parser
   tag_helpers.rb                           # Shared tag markup parsing, collection access, HTML escaping

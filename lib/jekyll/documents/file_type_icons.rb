@@ -149,7 +149,7 @@ module Jekyll
       # Returns an HTML img tag for the file type icon
       # @param file_type [String] the file extension
       # @param css_class [String] CSS class for the img tag (default: 'file-icon')
-      # @param alt [String, nil] alt text for the image (default: auto-generated)
+      # @param alt [String, nil] alt text for the image (default: "PDF file" in the page's language)
       # @param context [Liquid::Context] the Liquid context for accessing site config
       # @return [String] HTML img tag
       # @example
@@ -157,7 +157,7 @@ module Jekyll
       #     '<img src="..." alt="PDF file" class="document-file-icon" ... />'
       def file_type_icon_tag(file_type, css_class: "document-file-icon", alt: nil, context: nil)
         url = file_type_icon(file_type, context)
-        alt_text = alt || "#{file_type.to_s.upcase} file"
+        alt_text = alt || Texts.text("file_icon", context || @context, type: file_type.to_s.upcase)
         style = "width:1em;height:1em;vertical-align:middle;"
         "<img src=\"#{url}\" alt=\"#{alt_text}\" " \
           "class=\"#{css_class}\" style=\"#{style}\" />"

@@ -2,7 +2,7 @@
 # Public tag/filter/config surface for tooling (editor extensions, doc linters).
 ---
 gem: jekyll-documents
-version: 0.8.0
+version: 0.9.0
 tags:
   doc_link:
     params:
@@ -27,6 +27,7 @@ tags:
     - count
 filters:
 - documents_slugify
+- documents_text
 - documents_title_from_filename
 - file_type_icon
 - file_type_icon_tag
@@ -39,6 +40,7 @@ config:
   - include_extensions
   - json_index
   - json_index_path
+  - labels
   - latest_default_count
   - layout
   - permalink

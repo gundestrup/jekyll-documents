@@ -32,13 +32,21 @@ File.write(File.join(site_dir, "_layouts", "default.html"), <<~HTML)
   ---
   ---
   <!doctype html>
-  <html><body>{{ content }}</body></html>
+  <html><head><meta charset="utf-8"></head><body>{{ content }}</body></html>
 HTML
 
 File.write(File.join(site_dir, "index.md"), <<~LIQUID)
   ---
   ---
   <h1>Browser search</h1>
+  {% include documents_search.html %}
+LIQUID
+
+File.write(File.join(site_dir, "dansk.md"), <<~LIQUID)
+  ---
+  layout: default
+  lang: da
+  ---
   {% include documents_search.html %}
 LIQUID
 
