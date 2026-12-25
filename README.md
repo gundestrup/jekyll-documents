@@ -219,9 +219,9 @@ See [configuration.rb](lib/jekyll/documents/configuration.rb) for all options.
 
 ## Language
 
-The texts follow the page's `lang`, then `lang` in `_config.yml`. English and
-Danish are included; other languages show English until you add them. Dates stay
-`YYYY-MM-DD` in every language.
+The texts follow the page's `lang`, then `lang` in `_config.yml`. Danish,
+English, French, German and Spanish are included; other languages show English
+until you add them. Dates stay `YYYY-MM-DD` in every language.
 
 `labels` changes the texts. Give one set for the whole site, or one set per
 language. Texts you leave out keep the included translation:
@@ -232,8 +232,8 @@ documents:
   labels:
     da:
       date: Udgivet
-    de:
-      download: Herunterladen
+    nl:
+      download: Downloaden
 ```
 
 The keys are in

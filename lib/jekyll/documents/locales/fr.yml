@@ -1,0 +1,13 @@
+# Texts shown to visitors, in French. Keys and use: see en.yml.
+
+date: "Date"
+category: "Catégorie"
+download: "Télécharger"
+
+file_icon: "Fichier %{type}"
+folder_icon: "Dossier"
+
+search: "Rechercher des documents…"
+no_results: "Aucun résultat."
+search_error: "La recherche de documents est actuellement indisponible."
+untitled: "Sans titre"

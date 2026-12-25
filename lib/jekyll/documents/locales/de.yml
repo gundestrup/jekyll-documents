@@ -1,0 +1,13 @@
+# Texts shown to visitors, in German. Keys and use: see en.yml.
+
+date: "Datum"
+category: "Kategorie"
+download: "Herunterladen"
+
+file_icon: "%{type}-Datei"
+folder_icon: "Ordner"
+
+search: "Dokumente suchen…"
+no_results: "Keine Ergebnisse."
+search_error: "Die Dokumentsuche ist derzeit nicht verfügbar."
+untitled: "Ohne Titel"
