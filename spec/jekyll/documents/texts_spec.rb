@@ -18,7 +18,12 @@ RSpec.describe Jekyll::Documents::Texts do
     expect(render(template)).to eq("Category")
     expect(render(template, "lang" => "da-DK")).to eq("Kategori")
     expect(render(template, { "lang" => "da" }, { "lang" => "en" })).to eq("Category")
-    expect(render(template, "lang" => "fr")).to eq("Category")
+    expect(render(template, "lang" => "ja")).to eq("Category")
+  end
+
+  it "includes Spanish, German and French" do
+    texts = %w[es de fr].map { |lang| render('{{ "pdf" | file_type_icon_tag }}', "lang" => lang) }
+    expect(texts).to match([/alt="Archivo PDF"/, /alt="PDF-Datei"/, /alt="Fichier PDF"/])
   end
 
   it "prefers the site's own texts and keeps the rest" do

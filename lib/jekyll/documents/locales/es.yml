@@ -1,0 +1,13 @@
+# Texts shown to visitors, in Spanish. Keys and use: see en.yml.
+
+date: "Fecha"
+category: "Categoría"
+download: "Descargar"
+
+file_icon: "Archivo %{type}"
+folder_icon: "Carpeta"
+
+search: "Buscar documentos…"
+no_results: "Sin resultados."
+search_error: "La búsqueda de documentos no está disponible en este momento."
+untitled: "Sin título"

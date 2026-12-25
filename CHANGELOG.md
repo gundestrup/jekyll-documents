@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- **The plugin's texts in Spanish, German and French.** Set `lang` to `es`, `de`
+  or `fr`. The site's own `documents.labels` still win.
+
+### Changed
+
+- Sites and pages in these languages get translated texts instead of English ones.
+
 ## [0.9.0] - 2026-12-25
 
 ### Added
