@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-26
+
+### Added
+
+- **The plugin's texts in Arabic, Simplified Chinese and Hindi.** Set `lang` to
+  `ar`, `zh` or `hi`. The site's own `documents.labels` still win.
+
+### Changed
+
+- Sites and pages in these languages get translated texts instead of English ones.
+- `_layouts/document.html` marks the date as left-to-right. Browsers turned it
+  around after an Arabic word. Only sites with Arabic, Hebrew, Persian or Urdu
+  need to update their copy of the template.
+
 ## [0.10.0] - 2026-12-25
 
 ### Added

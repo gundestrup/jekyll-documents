@@ -26,6 +26,18 @@ RSpec.describe Jekyll::Documents::Texts do
     expect(texts).to match([/alt="Archivo PDF"/, /alt="PDF-Datei"/, /alt="Fichier PDF"/])
   end
 
+  it "includes Arabic, Hindi and Chinese" do
+    template = '{{ "pdf" | file_type_icon_tag }}'
+    texts = %w[ar hi zh-CN].map { |lang| render(template, "lang" => lang) }
+    expect(texts).to match([/alt="ملف PDF"/, /alt="PDF फ़ाइल"/, /alt="PDF 文件"/])
+  end
+
+  { "ar" => /\p{Arabic}/, "hi" => /\p{Devanagari}/, "zh" => /\p{Han}/ }.each do |lang, script|
+    it "has every #{lang} text in the language's own script" do
+      expect(described_class::CATALOG.locale(lang).values).to all(match(script))
+    end
+  end
+
   it "prefers the site's own texts and keeps the rest" do
     config = { "lang" => "da", "documents" => { "labels" => { "da" => { "date" => "Udgivet" } } } }
     expect(render('{{ "date" | documents_text }} {{ "download" | documents_text }}', config))
@@ -80,10 +92,20 @@ RSpec.describe Jekyll::Documents::Texts do
       labels = { "no_results" => "Intet </script>" }
       index, document = build("lang" => "da", "documents" => { "labels" => labels })
 
-      expect(document).to include("<strong>Dato:</strong> 2026-03-01", "Hent (PDF)",
+      expect(document).to include("<strong>Dato:</strong> <span dir=\"ltr\">2026-03-01</span>",
+                                  "Hent (PDF)",
                                   "<strong>Kategori:</strong> plans", 'alt="PDF-fil"')
       expect(index).to include('placeholder="Søg i dokumenter…" aria-label="Søg i dokumenter"',
                                'alt="Mappe"', "{type}-fil", 'no_results: "Intet \u003c/script>"')
+    end
+
+    # Without `dir` a browser shows the date after an Arabic word as 01-03-2026.
+    it "keep the date's order on an Arabic site" do
+      index, document = build("lang" => "ar")
+
+      expect(document).to include('<strong>التاريخ:</strong> <span dir="ltr">2026-03-01</span>',
+                                  "تنزيل (PDF)")
+      expect(index).to include('aria-label="ابحث في المستندات"', 'alt="مجلد"')
     end
 
     it "are English by default" do

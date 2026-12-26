@@ -1,0 +1,13 @@
+# Texts shown to visitors, in Arabic. Keys and use: see en.yml.
+
+date: "التاريخ"
+category: "التصنيف"
+download: "تنزيل"
+
+file_icon: "ملف %{type}"
+folder_icon: "مجلد"
+
+search: "ابحث في المستندات…"
+no_results: "لا توجد نتائج."
+search_error: "البحث في المستندات غير متاح حاليًا."
+untitled: "بلا عنوان"

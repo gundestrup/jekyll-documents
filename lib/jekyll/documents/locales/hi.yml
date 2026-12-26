@@ -1,0 +1,13 @@
+# Texts shown to visitors, in Hindi. Keys and use: see en.yml.
+
+date: "तिथि"
+category: "श्रेणी"
+download: "डाउनलोड करें"
+
+file_icon: "%{type} फ़ाइल"
+folder_icon: "फ़ोल्डर"
+
+search: "दस्तावेज़ खोजें…"
+no_results: "कोई परिणाम नहीं।"
+search_error: "दस्तावेज़ खोज अभी उपलब्ध नहीं है।"
+untitled: "शीर्षक रहित"
