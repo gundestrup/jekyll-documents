@@ -1,0 +1,13 @@
+# Texts shown to visitors, in Simplified Chinese. Keys and use: see en.yml.
+
+date: "日期"
+category: "分类"
+download: "下载"
+
+file_icon: "%{type} 文件"
+folder_icon: "文件夹"
+
+search: "搜索文档…"
+no_results: "没有结果。"
+search_error: "文档搜索目前不可用。"
+untitled: "无标题"

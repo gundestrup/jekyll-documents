@@ -219,9 +219,10 @@ See [configuration.rb](lib/jekyll/documents/configuration.rb) for all options.
 
 ## Language
 
-The texts follow the page's `lang`, then `lang` in `_config.yml`. Danish,
-English, French, German and Spanish are included; other languages show English
-until you add them. Dates stay `YYYY-MM-DD` in every language.
+The texts follow the page's `lang`, then `lang` in `_config.yml`. Arabic,
+Chinese (simplified), Danish, English, French, German, Hindi and Spanish are
+included; other languages show English until you add them. Dates stay
+`YYYY-MM-DD` in every language.
 
 `labels` changes the texts. Give one set for the whole site, or one set per
 language. Texts you leave out keep the included translation:
@@ -246,6 +247,13 @@ once and never changes them afterwards. **A site from before 0.9.0 keeps its
 English copies**: delete the ones you haven't changed, `document.html`,
 `category_list.html` and `documents_search.html`, and the next build copies the
 translated ones.
+
+### Help improve a translation
+
+No native speaker has checked the Arabic, Chinese, French, German, Hindi and
+Spanish texts yet. If something sounds wrong in your language, correct the file
+in [`locales/`](lib/jekyll/documents/locales) and open a pull request, or describe it in
+an [issue](https://github.com/gundestrup/jekyll-documents/issues).
 
 ## Icon sizing
 

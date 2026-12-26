@@ -6,7 +6,7 @@ layout: default
   <header>
     <h1>{{ page.title }}</h1>
     <p class="document-meta">
-      <strong>{{ "date" | documents_text | escape }}:</strong> {{ page.date | date: "%Y-%m-%d" }}<br>
+      <strong>{{ "date" | documents_text | escape }}:</strong> <span dir="ltr">{{ page.date | date: "%Y-%m-%d" }}</span><br>
       <strong>{{ "category" | documents_text | escape }}:</strong> {{ page.category }}{% include document_metadata_extra.html %}
     </p>
   </header>
