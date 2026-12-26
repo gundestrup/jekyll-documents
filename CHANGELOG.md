@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-26
+
 ### Added
 
 - **The plugin's texts in Arabic, Simplified Chinese and Hindi.** Set `lang` to
