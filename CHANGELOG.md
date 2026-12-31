@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-31
+
+### Changed
+
+- Development dependency updates (Playwright, markdownlint-cli2). No plugin
+  code changes.
+
 ## [0.11.0] - 2026-12-26
 
 ### Added
